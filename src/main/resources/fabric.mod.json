@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "legacyhitcolor",
+  "version": "1.0.0+1.21.11",
+  "name": "Legacy Hit Color",
+  "description": "Customize the damage flash on players, armor, or both. Press U to open seven saved color profiles, a square color picker, and exact hex input. discord.gg/1989xcpvp",
+  "authors": ["testmaster7"],
+  "contact": {
+    "homepage": "https://github.com/testmaster7/legacy-hit-color",
+    "sources": "https://github.com/testmaster7/legacy-hit-color",
+    "issues": "https://github.com/testmaster7/legacy-hit-color/issues"
+  },
+  "icon": "assets/legacyhitcolor/icon.png",
+  "environment": "client",
+  "entrypoints": {"client": ["dev.testmaster7.hitcolor.HitColorClient"]},
+  "mixins": ["legacyhitcolor.mixins.json"],
+  "depends": {"fabricloader": ">=0.18.6", "minecraft": "1.21.11", "java": ">=21", "fabric-api": "*"}
+}
