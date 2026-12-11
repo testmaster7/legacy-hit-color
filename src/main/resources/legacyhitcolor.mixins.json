@@ -3,6 +3,13 @@
   "minVersion": "0.8",
   "package": "dev.testmaster7.hitcolor.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["LivingEntityRendererMixin", "EquipmentLayerRendererMixin"],
-  "injectors": {"defaultRequire": 1}
+  "client": [
+    "LivingEntityRendererMixin",
+    "EquipmentLayerRendererMixin",
+    "OverlayTextureMixin",
+    "RenderPipelinesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
