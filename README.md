@@ -8,8 +8,9 @@ Install Fabric Loader and Fabric API for Minecraft 1.21.11. Place the Legacy Hit
 
 Press **U** in a world to open the transparent menu. The binding can be changed in Minecraft’s Controls settings.
 
-- Select **Profiles 1–7** to switch between seven saved colors.
+- Select **Profiles 1–7** to switch between seven saved colors and opacity settings.
 - Use the hue strip and square picker, or enter an exact six-digit hex color such as `#B79CFF`.
+- Adjust **Opacity** from 0% to 100%. Use 30% for the strength of the vanilla flash.
 - Select **Player**, **Armor**, or **Both** to choose which parts receive the custom damage flash.
 - Switch **Off** to restore the normal damage appearance. Press **Esc** to return to the game.
 

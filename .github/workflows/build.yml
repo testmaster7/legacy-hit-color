@@ -43,4 +43,4 @@ jobs:
         run: |
           gh release create v1.0.2-mc1.21.11 dist/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title 'Legacy Hit Color 1.0.2 for Minecraft 1.21.11' \
-            --notes 'Fixes the dark player and armor flash with a translucent damage overlay that keeps texture detail visible. Press U to open your saved profiles. Requires Fabric API. By testmaster7. discord.gg/1989xcpvp'
+            --notes 'Fixes the dark player and armor flash with a translucent damage overlay that keeps texture detail visible. Choose the opacity per profile in the U menu. Requires Fabric API. By testmaster7. discord.gg/1989xcpvp'

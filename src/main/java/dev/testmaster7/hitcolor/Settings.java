@@ -22,7 +22,9 @@ public final class Settings {
             .resolve("legacy-hit-color.properties"));
 
     private final Path file;
+    private static final int DEFAULT_OPACITY = 30;
     private final int[] colors = new int[7];
+    private final int[] opacities = new int[colors.length];
     public boolean enabled = true;
     public int profile;
     public Target target = Target.BOTH;
@@ -30,11 +32,16 @@ public final class Settings {
     Settings(Path file) {
         this.file = file;
         Arrays.fill(colors, 0xB79CFF);
+        Arrays.fill(opacities, DEFAULT_OPACITY);
     }
 
     public int rgb() { return colors[profile]; }
 
     public void setRgb(int color) { colors[profile] = color & 0xFFFFFF; }
+
+    public int opacity() { return opacities[profile]; }
+
+    public void setOpacity(int percent) { opacities[profile] = Math.clamp(percent, 0, 100); }
 
     void load() {
         if (!Files.isRegularFile(file)) return;
@@ -51,6 +58,8 @@ public final class Settings {
             for (int i = 0; i < colors.length; i++) {
                 String value = p.getProperty("color." + (i + 1), "");
                 if (value.matches("[0-9a-fA-F]{6}")) colors[i] = Integer.parseInt(value, 16);
+                String opacity = p.getProperty("opacity." + (i + 1), "");
+                if (opacity.matches("[0-9]{1,2}|100")) opacities[i] = Integer.parseInt(opacity);
             }
         } catch (IOException | IllegalArgumentException ex) {
             LOG.warn("Could not read hit color settings", ex);
@@ -68,6 +77,7 @@ public final class Settings {
         p.setProperty("target", target.name());
         for (int i = 0; i < colors.length; i++) {
             p.setProperty("color." + (i + 1), String.format(Locale.ROOT, "%06X", colors[i]));
+            p.setProperty("opacity." + (i + 1), Integer.toString(opacities[i]));
         }
         Path temp = null;
         try {

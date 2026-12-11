@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,6 +19,7 @@ public final class HitColorScreen extends Screen {
     private int left, top, panelWidth, panelHeight, squareX, squareY, side, hueX, controlsX, hexWidth;
     private float hue, saturation, brightness;
     private EditBox hex;
+    private OpacitySlider opacity;
     private boolean updatingHex;
     private enum Drag { NONE, SQUARE, HUE }
     private Drag drag = Drag.NONE;
@@ -31,7 +33,7 @@ public final class HitColorScreen extends Screen {
         drag = Drag.NONE;
         panelWidth = Math.min(392, width - 8);
         side = Math.max(32, Math.min(152, Math.min(panelWidth - 165, height - 77)));
-        panelHeight = side + 62;
+        panelHeight = Math.max(157, side + 62);
         top = (height - panelHeight) / 2;
         left = (width - panelWidth) / 2;
         squareX = left + (panelWidth - side - 18) / 2;
@@ -86,11 +88,12 @@ public final class HitColorScreen extends Screen {
             }
         });
         addRenderableWidget(hex);
+        opacity = addRenderableWidget(new OpacitySlider(controlsX, controlsY() + 95, hexWidth));
         syncFromProfile();
     }
 
     private int controlsY() {
-        return squareY + Math.max(0, (side - 88) / 2);
+        return squareY + Math.max(0, (side - 110) / 2);
     }
 
     private void readColor() {
@@ -104,6 +107,7 @@ public final class HitColorScreen extends Screen {
     private void syncFromProfile() {
         readColor();
         updateHex();
+        opacity.syncFromProfile();
     }
 
     private void updateHex() {
@@ -126,6 +130,7 @@ public final class HitColorScreen extends Screen {
         g.drawCenteredString(font, "Target", left + (squareX - left) / 2, controlsY(), TEXT);
         g.drawString(font, "Hit Color", controlsX + 2, controlsY(), TEXT);
         g.drawString(font, "Hex", controlsX + 2, controlsY() + 48, TEXT);
+        g.drawString(font, "Opacity", controlsX + 2, controlsY() + 83, TEXT);
         g.fill(controlsX, controlsY() + 59, controlsX + hexWidth, controlsY() + 76, 0x5521262C);
         g.renderOutline(controlsX, controlsY() + 59, hexWidth, 17, hex.isFocused() ? ACCENT : LINE);
         for (int x = 0; x < side; x++) {
@@ -197,6 +202,46 @@ public final class HitColorScreen extends Screen {
     @Override
     public boolean isPauseScreen() {
         return false;
+    }
+
+    private final class OpacitySlider extends AbstractSliderButton {
+        OpacitySlider(int x, int y, int width) {
+            super(x, y, width, 14, Component.empty(), 0);
+        }
+
+        void syncFromProfile() {
+            value = settings.opacity() / 100.0;
+            updateMessage();
+        }
+
+        @Override
+        protected void updateMessage() {
+            setMessage(Component.literal(settings.opacity() + "%"));
+        }
+
+        @Override
+        protected void applyValue() {
+            settings.setOpacity((int) Math.round(value * 100));
+            updateMessage();
+        }
+
+        @Override
+        public void onRelease(MouseButtonEvent event) {
+            super.onRelease(event);
+            settings.save();
+        }
+
+        @Override
+        public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            int x = getX(), y = getY(), width = getWidth();
+            g.fill(x, y, x + width, y + 14, 0x6321262C);
+            g.renderOutline(x, y, width, 14, isHoveredOrFocused() ? ACCENT : LINE);
+            int fill = (int) Math.round((width - 2) * value);
+            g.fill(x + 1, y + 1, x + 1 + fill, y + 13, 0x625C437D);
+            int handle = x + 2 + (int) Math.round((width - 5) * value);
+            g.fill(handle, y + 10, handle + 1, y + 13, ACCENT);
+            g.drawCenteredString(font, getMessage(), x + width / 2, y + 2, TEXT);
+        }
     }
 
     private final class Tile extends Button {
