@@ -2,6 +2,8 @@
 
 A client-side Fabric mod for Minecraft Java Edition **1.21.11**, by **testmaster7**. Choose the color that flashes when a player takes damage.
 
+**[Download Legacy Hit Color 1.0.2 for Fabric 1.21.11](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc1.21.11/legacy-hit-color-1.0.2%2B1.21.11.jar)** · [Discord · discord.gg/1989xcpvp](https://discord.gg/1989xcpvp)
+
 ## Install and use
 
 Install Fabric Loader and Fabric API for Minecraft 1.21.11. Place the Legacy Hit Color JAR in your instance’s `mods` folder and launch the Fabric profile. Other players and the server do not need the mod.
@@ -19,5 +21,3 @@ Settings are stored locally in `config/legacy-hit-color.properties`.
 ## Build from source
 
 Use Java 21 and run `./gradlew build` (Windows: `gradlew.bat build`). The installable JAR is in `build/libs`.
-
-[Community Discord](https://discord.gg/1989xcpvp)
