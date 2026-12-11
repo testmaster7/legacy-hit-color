@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "legacyhitcolor",
-  "version": "1.0.0+1.21.11",
+  "version": "1.0.1+1.21.11",
   "name": "Legacy Hit Color",
   "description": "Customize the damage flash on players, armor, or both. Press U to open seven saved color profiles, a square color picker, and exact hex input. discord.gg/1989xcpvp",
   "authors": ["testmaster7"],

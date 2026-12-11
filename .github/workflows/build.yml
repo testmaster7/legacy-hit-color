@@ -24,7 +24,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: legacy-hit-color
-          path: build/libs/legacy-hit-color-1.0.0+1.21.11.jar
+          path: build/libs/legacy-hit-color-1.0.1+1.21.11.jar
           if-no-files-found: error
   release:
     if: github.event_name == 'workflow_dispatch' && inputs.release && github.ref == 'refs/heads/main'
@@ -41,6 +41,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.0-mc1.21.11 dist/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title 'Legacy Hit Color 1.0.0 for Minecraft 1.21.11' \
+          gh release create v1.0.1-mc1.21.11 dist/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Legacy Hit Color 1.0.1 for Minecraft 1.21.11' \
             --notes 'Fabric client mod by testmaster7. Press U to choose a player or armor hit color with seven saved profiles. Requires Fabric API. discord.gg/1989xcpvp'
