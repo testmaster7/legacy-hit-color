@@ -1,17 +1,35 @@
-# Legacy Hit Color · Fabric 26.3
+**Legacy Hit Color · Fabric 1.21 – 26.3**
 
-[Download legacy-hit-color-1.0.2+26.3.jar](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc26.3/legacy-hit-color-1.0.2%2B26.3.jar) · [Discord](https://discord.gg/1989xcpvp) · [Other releases](https://github.com/testmaster7/legacy-hit-color/releases)
+U opens Hit Color. Through 1.21.8, armor flashes preserve vanilla trims and glint.
 
-Customize the damage flash on players, armor, or both. Press U to open seven saved color profiles, a square color picker, and exact hex input. discord.gg/1989xcpvp
+Install **one JAR** for your exact Minecraft version in your profile’s `mods` folder, alongside [Fabric API](https://modrinth.com/mod/fabric-api/versions?l=fabric). Use Fabric Loader 0.20.1 or newer. Use Java 21 for 1.21.x and Java 25 for 26.x. Reassign shared shortcuts under Controls.
 
-U opens hit color settings.
+| Minecraft Java | Mod | Fabric API |
+|---|---|---|
+| 26.3 | [Download 26.3](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc26.3/legacy-hit-color-1.0.2%2B26.3.jar) | [API 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric) |
+| 26.2 | [Download 26.2](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B26.2.jar) | [API 26.2](https://modrinth.com/mod/fabric-api/versions?g=26.2&l=fabric) |
+| 26.1.2 | [Download 26.1.2](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B26.1.2.jar) | [API 26.1.2](https://modrinth.com/mod/fabric-api/versions?g=26.1.2&l=fabric) |
+| 26.1.1 | [Download 26.1.1](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B26.1.1.jar) | [API 26.1.1](https://modrinth.com/mod/fabric-api/versions?g=26.1.1&l=fabric) |
+| 26.1 | [Download 26.1](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B26.1.jar) | [API 26.1](https://modrinth.com/mod/fabric-api/versions?g=26.1&l=fabric) |
+| 1.21.11 | [Download 1.21.11](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc1.21.11/legacy-hit-color-1.0.2%2B1.21.11.jar) | [API 1.21.11](https://modrinth.com/mod/fabric-api/versions?g=1.21.11&l=fabric) |
+| 1.21.10 | [Download 1.21.10](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.10.jar) | [API 1.21.10](https://modrinth.com/mod/fabric-api/versions?g=1.21.10&l=fabric) |
+| 1.21.9 | [Download 1.21.9](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.9.jar) | [API 1.21.9](https://modrinth.com/mod/fabric-api/versions?g=1.21.9&l=fabric) |
+| 1.21.8 | [Download 1.21.8](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.8.jar) | [API 1.21.8](https://modrinth.com/mod/fabric-api/versions?g=1.21.8&l=fabric) |
+| 1.21.7 | [Download 1.21.7](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.7.jar) | [API 1.21.7](https://modrinth.com/mod/fabric-api/versions?g=1.21.7&l=fabric) |
+| 1.21.6 | [Download 1.21.6](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.6.jar) | [API 1.21.6](https://modrinth.com/mod/fabric-api/versions?g=1.21.6&l=fabric) |
+| 1.21.5 | [Download 1.21.5](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.5.jar) | [API 1.21.5](https://modrinth.com/mod/fabric-api/versions?g=1.21.5&l=fabric) |
+| 1.21.4 | [Download 1.21.4](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.4.jar) | [API 1.21.4](https://modrinth.com/mod/fabric-api/versions?g=1.21.4&l=fabric) |
+| 1.21.3 | [Download 1.21.3](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.3.jar) | [API 1.21.3](https://modrinth.com/mod/fabric-api/versions?g=1.21.3&l=fabric) |
+| 1.21.2 | [Download 1.21.2](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.2.jar) | [API 1.21.2](https://modrinth.com/mod/fabric-api/versions?g=1.21.2&l=fabric) |
+| 1.21.1 | [Download 1.21.1](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.1.jar) | [API 1.21.1](https://modrinth.com/mod/fabric-api/versions?g=1.21.1&l=fabric) |
+| 1.21 | [Download 1.21](https://github.com/testmaster7/legacy-hit-color/releases/download/fabric-1.21-to-26.3/legacy-hit-color-1.0.2%2B1.21.jar) | [API 1.21](https://modrinth.com/mod/fabric-api/versions?g=1.21&l=fabric) |
 
-## Install
+Ports by testmaster7 · [Discord](https://discord.gg/1989xcpvp) · [Source and build instructions](https://github.com/testmaster7/legacy-hit-color/tree/fabric-1.21-to-26.3)
 
-Use Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1 or newer and [Fabric API for 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric). Place the matching JAR and Fabric API in the profile's mods folder. Keep one version per mod. Rebind overlapping shortcuts under Controls.
+Checked with Fabric Loader and the other eight mods. Multiplayer gameplay was not tested.
 
-## Build
+## Building the new targets
 
-Run `python3 build.py` with JDK 25, Python 3.10+ and curl. The script checks dependency hashes and writes the client JAR to `build/`. The Linux launch check uses Xvfb and a separate test-only entrypoint.
+Use JDK 25, Python 3.10+ and curl. From this directory, run `python rebuild.py 1.21.5` with any version listed in `targets.json`. The output goes in `build/<version>/`. Game files are fetched from Mojang for local use. Source folders are shared by versions with identical Java files. The build combines shared resources with the selected version’s resources.
 
-26.3 port by testmaster7. [Original source](https://github.com/testmaster7/legacy-hit-color/tree/39a60eb89df0e9f0d5de1d1c678f1511c9997fac)
+The 1.21.11 and 26.3 downloads use the original builds. Their sources remain on the original branches.
