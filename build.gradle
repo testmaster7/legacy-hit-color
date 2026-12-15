@@ -1,33 +1,6 @@
-plugins {
-    id 'fabric-loom' version '1.14.10'
+// The pinned 26.3 build also works directly with python3 build.py.
+plugins { id 'base' }
+tasks.register('fabricJar', Exec) {
+    commandLine(System.getProperty('os.name').startsWith('Windows') ? 'python' : 'python3', 'build.py')
 }
-
-group = 'dev.legacyhitcolor'
-version = '1.0.2+1.21.11'
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    minecraft 'com.mojang:minecraft:1.21.11'
-    mappings loom.officialMojangMappings()
-    modImplementation 'net.fabricmc:fabric-loader:0.18.6'
-    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.141.7+1.21.11'
-}
-
-java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 21
-    options.encoding = 'UTF-8'
-}
-
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') {
-        expand version: project.version
-    }
-}
+assemble.dependsOn fabricJar

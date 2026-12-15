@@ -1,23 +1,17 @@
-# Legacy Hit Color
+# Legacy Hit Color · Fabric 26.3
 
-A client-side Fabric mod for Minecraft Java Edition **1.21.11**, by **testmaster7**. Choose the color that flashes when a player takes damage.
+[Download legacy-hit-color-1.0.2+26.3.jar](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc26.3/legacy-hit-color-1.0.2%2B26.3.jar) · [Discord](https://discord.gg/1989xcpvp) · [Other releases](https://github.com/testmaster7/legacy-hit-color/releases)
 
-**[Download Legacy Hit Color 1.0.2 for Fabric 1.21.11](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc1.21.11/legacy-hit-color-1.0.2%2B1.21.11.jar)** · [Discord · discord.gg/1989xcpvp](https://discord.gg/1989xcpvp)
+Customize the damage flash on players, armor, or both. Press U to open seven saved color profiles, a square color picker, and exact hex input. discord.gg/1989xcpvp
 
-## Install and use
+U opens hit color settings.
 
-Install Fabric Loader and Fabric API for Minecraft 1.21.11. Place the Legacy Hit Color JAR in your instance’s `mods` folder and launch the Fabric profile. Other players and the server do not need the mod.
+## Install
 
-Press **U** in a world to open the transparent menu. The binding can be changed in Minecraft’s Controls settings.
+Use Minecraft Java 26.3, Java 25, Fabric Loader 0.20.1 or newer and [Fabric API for 26.3](https://modrinth.com/mod/fabric-api/versions?g=26.3&l=fabric). Place the matching JAR and Fabric API in the profile's mods folder. Keep one version per mod. Rebind overlapping shortcuts under Controls.
 
-- Select **Profiles 1–7** to switch between seven saved colors and opacity settings.
-- Use the hue strip and square picker, or enter an exact six-digit hex color such as `#B79CFF`.
-- Adjust **Opacity** from 0% to 100%. Use 30% for the strength of the vanilla flash.
-- Select **Player**, **Armor**, or **Both** to choose which parts receive the custom damage flash.
-- Switch **Off** to restore the normal damage appearance. Press **Esc** to return to the game.
+## Build
 
-Settings are stored locally in `config/legacy-hit-color.properties`.
+Run `python3 build.py` with JDK 25, Python 3.10+ and curl. The script checks dependency hashes and writes the client JAR to `build/`. The Linux launch check uses Xvfb and a separate test-only entrypoint.
 
-## Build from source
-
-Use Java 21 and run `./gradlew build` (Windows: `gradlew.bat build`). The installable JAR is in `build/libs`.
+26.3 port by testmaster7. [Original source](https://github.com/testmaster7/legacy-hit-color/tree/39a60eb89df0e9f0d5de1d1c678f1511c9997fac)

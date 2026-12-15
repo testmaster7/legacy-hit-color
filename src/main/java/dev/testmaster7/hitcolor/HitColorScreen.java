@@ -3,7 +3,7 @@ package dev.testmaster7.hitcolor;
 import java.awt.Color;
 import java.util.Locale;
 import java.util.function.BooleanSupplier;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -78,10 +78,10 @@ public final class HitColorScreen extends Screen {
         hex.setBordered(false);
         hex.setTextColor(TEXT);
         hex.setMaxLength(7);
-        hex.setFilter(value -> value.matches("#?[0-9a-fA-F]{0,6}"));
+
         hex.setResponder(value -> {
             String digits = value.startsWith("#") ? value.substring(1) : value;
-            if (!updatingHex && digits.length() == 6) {
+            if (!updatingHex && digits.matches("[0-9a-fA-F]{6}")) {
                 settings.setRgb(Integer.parseInt(digits, 16));
                 readColor();
                 settings.save();
@@ -117,22 +117,22 @@ public final class HitColorScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         // The current world remains visible through the panel.
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         g.fill(left, top, left + panelWidth, top + panelHeight, 0x4021242E);
-        g.renderOutline(left, top, panelWidth, panelHeight, 0x487F8094);
-        g.drawCenteredString(font, title, width / 2, top + 3, TEXT);
-        g.drawString(font, "Profiles", left + 8, top + 20, TEXT);
-        g.drawCenteredString(font, "Target", left + (squareX - left) / 2, controlsY(), TEXT);
-        g.drawString(font, "Hit Color", controlsX + 2, controlsY(), TEXT);
-        g.drawString(font, "Hex", controlsX + 2, controlsY() + 48, TEXT);
-        g.drawString(font, "Opacity", controlsX + 2, controlsY() + 83, TEXT);
+        g.outline(left, top, panelWidth, panelHeight, 0x487F8094);
+        g.centeredText(font, title, width / 2, top + 3, TEXT);
+        g.text(font, "Profiles", left + 8, top + 20, TEXT);
+        g.centeredText(font, "Target", left + (squareX - left) / 2, controlsY(), TEXT);
+        g.text(font, "Hit Color", controlsX + 2, controlsY(), TEXT);
+        g.text(font, "Hex", controlsX + 2, controlsY() + 48, TEXT);
+        g.text(font, "Opacity", controlsX + 2, controlsY() + 83, TEXT);
         g.fill(controlsX, controlsY() + 59, controlsX + hexWidth, controlsY() + 76, 0x5521262C);
-        g.renderOutline(controlsX, controlsY() + 59, hexWidth, 17, hex.isFocused() ? ACCENT : LINE);
+        g.outline(controlsX, controlsY() + 59, hexWidth, 17, hex.isFocused() ? ACCENT : LINE);
         for (int x = 0; x < side; x++) {
             int color = Color.HSBtoRGB(hue, x / (float) (side - 1), 1);
             g.fillGradient(squareX + x, squareY, squareX + x + 1, squareY + side, color, 0xFF000000);
@@ -141,21 +141,21 @@ public final class HitColorScreen extends Screen {
             g.fill(hueX, squareY + y, hueX + 11, squareY + y + 1,
                     Color.HSBtoRGB(y / (float) (side - 1), 1, 1));
         }
-        g.renderOutline(squareX - 1, squareY - 1, side + 2, side + 2, LINE);
-        g.renderOutline(hueX - 1, squareY - 1, 13, side + 2, LINE);
+        g.outline(squareX - 1, squareY - 1, side + 2, side + 2, LINE);
+        g.outline(hueX - 1, squareY - 1, 13, side + 2, LINE);
         int x = squareX + Math.round(saturation * (side - 1));
         int y = squareY + Math.round((1 - brightness) * (side - 1));
-        g.renderOutline(x - 3, y - 3, 7, 7, 0xFF292331);
-        g.renderOutline(x - 2, y - 2, 5, 5, 0xFFF7EBFF);
+        g.outline(x - 3, y - 3, 7, 7, 0xFF292331);
+        g.outline(x - 2, y - 2, 5, 5, 0xFFF7EBFF);
         int marker = squareY + Math.round(hue * (side - 1));
         g.fill(hueX - 2, marker - 1, hueX + 13, marker + 2, 0xFF322D39);
         g.fill(hueX - 1, marker, hueX + 12, marker + 1, TEXT);
-        super.render(g, mouseX, mouseY, partialTick);
+        super.extractRenderState(g, mouseX, mouseY, partialTick);
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && event.y() >= squareY && event.y() < squareY + side) {
+        if (event.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT && event.y() >= squareY && event.y() < squareY + side) {
             if (event.x() >= squareX && event.x() < squareX + side) drag = Drag.SQUARE;
             else if (event.x() >= hueX && event.x() < hueX + 11) drag = Drag.HUE;
             if (drag != Drag.NONE) {
@@ -169,7 +169,7 @@ public final class HitColorScreen extends Screen {
 
     @Override
     public boolean mouseDragged(MouseButtonEvent event, double deltaX, double deltaY) {
-        if (drag == Drag.NONE || event.button() != 0) return super.mouseDragged(event, deltaX, deltaY);
+        if (drag == Drag.NONE || event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseDragged(event, deltaX, deltaY);
         sample(event);
         return true;
     }
@@ -187,7 +187,7 @@ public final class HitColorScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (drag == Drag.NONE || event.button() != 0) return super.mouseReleased(event);
+        if (drag == Drag.NONE || event.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseReleased(event);
         drag = Drag.NONE;
         settings.save();
         return true;
@@ -232,15 +232,15 @@ public final class HitColorScreen extends Screen {
         }
 
         @Override
-        public void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        public void extractWidgetRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
             int x = getX(), y = getY(), width = getWidth();
             g.fill(x, y, x + width, y + 14, 0x6321262C);
-            g.renderOutline(x, y, width, 14, isHoveredOrFocused() ? ACCENT : LINE);
+            g.outline(x, y, width, 14, isHoveredOrFocused() ? ACCENT : LINE);
             int fill = (int) Math.round((width - 2) * value);
             g.fill(x + 1, y + 1, x + 1 + fill, y + 13, 0x625C437D);
             int handle = x + 2 + (int) Math.round((width - 5) * value);
             g.fill(handle, y + 10, handle + 1, y + 13, ACCENT);
-            g.drawCenteredString(font, getMessage(), x + width / 2, y + 2, TEXT);
+            g.centeredText(font, getMessage(), x + width / 2, y + 2, TEXT);
         }
     }
 
@@ -258,20 +258,20 @@ public final class HitColorScreen extends Screen {
         }
 
         @Override
-        protected void renderContents(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
             int x = getX(), y = getY(), w = getWidth(), h = getHeight();
             boolean activeChoice = selected.getAsBoolean();
             g.fill(x, y, x + w, y + h, isHoveredOrFocused() ? 0x80564B66 : 0x51252A30);
-            g.renderOutline(x, y, w, h, isHoveredOrFocused() || (activeChoice && !underline && !toggle) ? ACCENT : LINE);
+            g.outline(x, y, w, h, isHoveredOrFocused() || (activeChoice && !underline && !toggle) ? ACCENT : LINE);
             if (underline && activeChoice) g.fill(x + 4, y + h - 3, x + w - 4, y + h - 2, ACCENT);
             if (toggle) {
-                g.drawString(font, getMessage(), x + 4, y + 4, TEXT);
+                g.text(font, getMessage(), x + 4, y + 4, TEXT);
                 int track = x + w - 25;
                 g.fill(track, y + 5, track + 20, y + 11, activeChoice ? 0xFFA587E5 : 0xFF64606A);
                 int knob = activeChoice ? track + 13 : track;
                 g.fill(knob, y + 4, knob + 7, y + 12, TEXT);
             } else {
-                g.drawCenteredString(font, getMessage(), x + w / 2, y + (h - 8) / 2, TEXT);
+                g.centeredText(font, getMessage(), x + w / 2, y + (h - 8) / 2, TEXT);
             }
         }
     }
