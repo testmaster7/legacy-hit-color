@@ -25,7 +25,7 @@ public final class HitColorScreen extends Screen {
     private Drag drag = Drag.NONE;
 
     public HitColorScreen() {
-        super(Component.literal("Hit Color"));
+        super(Component.literal(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.816ccc56", "Hit Color")));
     }
 
     @Override
@@ -58,9 +58,9 @@ public final class HitColorScreen extends Screen {
         int firstY = controlsY() + 17;
         for (Settings.Target target : Settings.Target.values()) {
             String label = switch (target) {
-                case PLAYER -> "Player";
-                case ARMOR -> "Armor";
-                case BOTH -> "Both";
+                case PLAYER -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.8ea38701", "Player");
+                case ARMOR -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.3c9711f", "Armor");
+                case BOTH -> net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.1fafa1", "Both");
             };
             addRenderableWidget(new Tile(targetX, firstY, 60, 16, label, button -> {
                 settings.target = target;
@@ -69,12 +69,12 @@ public final class HitColorScreen extends Screen {
             firstY += 20;
         }
         addRenderableWidget(new Tile(controlsX, controlsY() + 17, Math.min(55, hexWidth), 16,
-                settings.enabled ? "ON" : "OFF", button -> {
+                settings.enabled ? net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.9df", "ON") : net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.1314f", "OFF"), button -> {
                     settings.enabled = !settings.enabled;
-                    button.setMessage(Component.literal(settings.enabled ? "ON" : "OFF"));
+                    button.setMessage(Component.literal(settings.enabled ? net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.9df", "ON") : net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.1314f", "OFF")));
                     settings.save();
                 }, () -> settings.enabled, false, true));
-        hex = new EditBox(font, controlsX + 4, controlsY() + 63, hexWidth - 8, 12, Component.literal("Hex color"));
+        hex = new EditBox(font, controlsX + 4, controlsY() + 63, hexWidth - 8, 12, Component.literal(net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.b743f5fe", "Hex color")));
         hex.setBordered(false);
         hex.setTextColor(TEXT);
         hex.setMaxLength(7);
@@ -126,11 +126,11 @@ public final class HitColorScreen extends Screen {
         g.fill(left, top, left + panelWidth, top + panelHeight, 0x4021242E);
         g.renderOutline(left, top, panelWidth, panelHeight, 0x487F8094);
         g.drawCenteredString(font, title, width / 2, top + 3, TEXT);
-        g.drawString(font, "Profiles", left + 8, top + 20, TEXT);
-        g.drawCenteredString(font, "Target", left + (squareX - left) / 2, controlsY(), TEXT);
-        g.drawString(font, "Hit Color", controlsX + 2, controlsY(), TEXT);
+        g.drawString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.c81d100a", "Profiles"), left + 8, top + 20, TEXT);
+        g.drawCenteredString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.94e35db1", "Target"), left + (squareX - left) / 2, controlsY(), TEXT);
+        g.drawString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.816ccc56", "Hit Color"), controlsX + 2, controlsY(), TEXT);
         g.drawString(font, "Hex", controlsX + 2, controlsY() + 48, TEXT);
-        g.drawString(font, "Opacity", controlsX + 2, controlsY() + 83, TEXT);
+        g.drawString(font, net.minecraft.locale.Language.getInstance().getOrDefault("legacy_hit_color.ui.17b08feb", "Opacity"), controlsX + 2, controlsY() + 83, TEXT);
         g.fill(controlsX, controlsY() + 59, controlsX + hexWidth, controlsY() + 76, 0x5521262C);
         g.renderOutline(controlsX, controlsY() + 59, hexWidth, 17, hex.isFocused() ? ACCENT : LINE);
         for (int x = 0; x < side; x++) {
