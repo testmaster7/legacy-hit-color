@@ -1,8 +1,13 @@
 # Legacy Hit Color
 
+## Fabric downloads
+
+Install one JAR for your Minecraft version with Fabric API. Remove the older copy first. Mod Menu is optional. Minecraft’s language setting selects English, Spanish, French, German or Japanese. English is the fallback.
+
+[26.4](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.4.jar) | [26.3](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.3.jar) | [26.2](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.2.jar) | [26.1.2](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.1.2.jar) | [26.1.1](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.1.1.jar) | [26.1](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B26.1.jar) | [1.21.11](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.11.jar) | [1.21.10](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.10.jar) | [1.21.9](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.9.jar) | [1.21.8](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.8.jar) | [1.21.7](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.7.jar) | [1.21.6](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.6.jar) | [1.21.5](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.5.jar) | [1.21.4](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.4.jar) | [1.21.3](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.3.jar) | [1.21.2](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.2.jar) | [1.21.1](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.1.jar) | [1.21](https://github.com/testmaster7/legacy-hit-color/releases/download/v2026.12.17/legacy-hit-color-1.0.3%2B1.21.jar)
+
 A client-side Fabric mod for Minecraft Java Edition **1.21.11**, by **testmaster7**. Choose the color that flashes when a player takes damage.
 
-**[Download Legacy Hit Color 1.0.2 for Fabric 1.21.11](https://github.com/testmaster7/legacy-hit-color/releases/download/v1.0.2-mc1.21.11/legacy-hit-color-1.0.2%2B1.21.11.jar)** · [Discord · discord.gg/1989xcpvp](https://discord.gg/1989xcpvp)
 
 ## Install and use
 
